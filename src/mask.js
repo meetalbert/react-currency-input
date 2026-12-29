@@ -1,3 +1,4 @@
+import normalizeNumber from './normalizeNumber'
 
 export default function mask(value, precision = 2, decimalSeparator = '.', thousandSeparator = ',', allowNegative = false, prefix = '', suffix = ''){
     // provide some default values and arg validation.
@@ -11,7 +12,7 @@ export default function mask(value, precision = 2, decimalSeparator = '.', thous
           };
      }
   
-    value = String(value); //if the given value is a Number, let's convert into String to manipulate that
+    value = normalizeNumber(String(value));
 
     if (value.length == 0) {
         return {

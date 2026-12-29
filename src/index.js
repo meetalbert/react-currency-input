@@ -1,3 +1,4 @@
+import normalizeNumber from './normalizeNumber'
 import React, { PropTypes } from 'react'
 import mask from './mask.js'
 
@@ -67,6 +68,7 @@ const CurrencyInput = React.createClass({
         }else{
 
             if (typeof initialValue == 'string') {
+                initialValue = normalizeNumber(initialValue);
                 // Some people, when confronted with a problem, think "I know, I'll use regular expressions."
                 // Now they have two problems.
 
@@ -87,7 +89,9 @@ const CurrencyInput = React.createClass({
                 // now we can parse.
                 initialValue = Number.parseFloat(initialValue);
             }
-            initialValue = Number(initialValue).toLocaleString(undefined, {
+            // The mask expects ASCII digits and sign. Keep Intl decimal rounding.
+            initialValue = Number(initialValue).toLocaleString('en-US', {
+                useGrouping          : false,
                 style                : 'decimal',
                 minimumFractionDigits: props.precision,
                 maximumFractionDigits: props.precision
